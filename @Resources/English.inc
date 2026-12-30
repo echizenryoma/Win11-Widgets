@@ -29,6 +29,7 @@ LMinutes=%1 minute#minS#
 LHoursShort=%1 hr#hrS#
 LMinutesShort=%1 min#minS#
 LMemory=Memory
+LMemoryShort=RAM
 LDisk=Disk
 LNetwork=Network
 LNet=Net

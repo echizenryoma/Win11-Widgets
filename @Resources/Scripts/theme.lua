@@ -18,6 +18,8 @@ TrackColor=0,0,0,40
 SolidGreyText=85,85,85,255
 IconColorActive=26,26,26,255
 VolumeOverlay=0,0,0,35
+VolumeThumbFill=255,255,255
+VolumeThumbStroke=0,0,0,32
 HDOverlay=255,255,255,240
 ]]
 
@@ -50,11 +52,11 @@ function Update()
     local locale = SKIN:GetMeasure('MeasureWidgetLocale'):GetStringValue():lower()
     local chinese = locale == 'zh-cn' or locale == 'zh-sg' or locale:match('^zh%-hans')
     local language = chinese and 'zh-Hans' or 'en'
-    if SKIN:GetVariable('ThemeCacheVersion') == '3' and
+    if SKIN:GetVariable('ThemeCacheVersion') == '4' and
        SKIN:GetVariable('WidgetLanguage') == language and SKIN:GetVariable('MenuStyle') == style and
        SKIN:GetVariable('AppliedTheme') == theme and cached == palette then return end
 
-    local content = '[Variables]\nThemeCacheVersion=3\nAppliedTheme=' .. theme .. '\n'
+    local content = '[Variables]\nThemeCacheVersion=4\nAppliedTheme=' .. theme .. '\n'
     content = content .. 'WidgetLanguage=' .. language .. '\nMenuStyle=' .. style .. '\n'
     if chinese then
         content = content .. '@IncludeChinese=#@#Chinese.inc\n'

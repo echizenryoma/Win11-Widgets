@@ -50,7 +50,7 @@ if ($Theme -ne 'Windows') {
     $fixture = [IO.File]::ReadAllText($variables) -replace '\[MeasureAppsLight\]\s*Measure=Registry', "[MeasureAppsLight]`nMeasure=String`nString=$mode"
     [IO.File]::WriteAllText($variables, $fixture)
     $initial = if ($mode) { 'Dark' } else { 'LightNormal' }
-    [IO.File]::WriteAllText((Join-Path $suite '@Resources\theme.inc'), "[Variables]`nThemeCacheVersion=3`nAppliedTheme=$initial`n")
+    [IO.File]::WriteAllText((Join-Path $suite '@Resources\theme.inc'), "[Variables]`nThemeCacheVersion=4`nAppliedTheme=$initial`n")
 }
 if ($AccentPalette) {
     $colors = Join-Path $suite '@Resources\systemColors.ini'
@@ -59,7 +59,7 @@ if ($AccentPalette) {
     # Start in the requested mode so that the accent change triggers a refresh.
     if ($Theme -ne 'Windows') {
         $initial = if ($mode) { 'LightNormal' } else { 'Dark' }
-        [IO.File]::WriteAllText((Join-Path $suite '@Resources\theme.inc'), "[Variables]`nThemeCacheVersion=3`nAppliedTheme=$initial`n")
+        [IO.File]::WriteAllText((Join-Path $suite '@Resources\theme.inc'), "[Variables]`nThemeCacheVersion=4`nAppliedTheme=$initial`n")
     }
 }
 $stubNames = @($script:stubbed | Sort-Object -Unique) -join '|'
@@ -107,6 +107,10 @@ function Update()
         end
     end
     if config:match('\\Performance') then
+        if SKIN:GetVariable('CURRENTFILE') == 'Memory-Large.ini' then
+            local label = SKIN:GetVariable('WidgetLanguage') == 'zh-Hans' and '内存' or 'RAM'
+            assert(SKIN:GetMeter('Label2'):GetOption('Text') == label, 'Incorrect large memory label')
+        end
         local colors = {
             CPU='57,184,227', Memory='92,158,250', Disk='130,195,24',
             Network='245,98,142', NetworkLight='250,170,196', GPU='222,104,242'
@@ -119,6 +123,10 @@ function Update()
         assert(SKIN:GetMeter('DevName1'):GetOption('Text') == expected, 'Unicode device name was corrupted')
         assert(SKIN:GetMeter('DevPercent1'):GetOption('Text') == '73%', 'Device battery fixture was not parsed')
     elseif config:match('\\Volume$') then
+        local light = tonumber(SKIN:GetMeasure('MeasureAppsLight'):GetStringValue()) == 1
+        local thumb = SKIN:GetMeter('VolumeBarCap'):GetOption('Shape')
+        local fill = light and '255,255,255' or '69,69,69'
+        assert(thumb:find('Fill Color ' .. fill .. ' |', 1, true), 'Wrong volume thumb fill')
         local sound = SKIN:GetVariable('VolumeFeedbackSound')
         assert(not sound:find('%%WINDIR%%') and not sound:find('[%%WINDIR]', 1, true), 'Environment variable is unresolved')
         assert(sound:match('Media\\Windows Background%.wav$'), 'Feedback sound path is invalid')

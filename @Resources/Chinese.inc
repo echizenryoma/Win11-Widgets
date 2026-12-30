@@ -29,6 +29,7 @@ LMinutes=%1 分钟
 LHoursShort=%1 时
 LMinutesShort=%1 分
 LMemory=内存
+LMemoryShort=内存
 LDisk=硬盘
 LNetwork=网络
 LNet=网络
